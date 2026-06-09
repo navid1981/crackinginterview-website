@@ -87,6 +87,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><a href="#g12">Free vs Pro</a></li>
             <li><a href="#g13">Using Your Own API Key</a> (Free users)</li>
             <li><a href="#g14">Troubleshooting</a></li>
+            <li><a href="#g15">Hide CrackingInterview in Activity Monitor</a> (macOS)</li>
+            <li><a href="#g16">Hide CrackingInterview in Task Manager</a> (Windows)</li>
         </ol>
     </div>
 
@@ -595,6 +597,182 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>You may need to restart the app after granting this permission.</li>
         <li>Check for conflicts with other apps using the same shortcuts.</li>
     </ul>
+
+    <!-- 15 -->
+    <h2 id="g15">15. Hide CrackingInterview in Activity Monitor (macOS)</h2>
+    <p>If you'd like CrackingInterview to appear under a different name and icon in Activity Monitor, you can customize the app bundle. Activity Monitor reads the process name from the app's internal <code>CFBundleName</code> key and its binary executable.</p>
+
+    <div class="warning">
+        <strong>Important:</strong> Always create a backup of CrackingInterview.app before making any changes. If an update is released, you may need to repeat these steps on the new version.
+    </div>
+
+    <h3>Step 1 — Create a Backup</h3>
+    <div class="step">
+        <span class="step-number">1</span> Open <strong>Finder</strong> and navigate to the <strong>Applications</strong> folder.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Right-click <strong>CrackingInterview.app</strong> and choose <strong>Duplicate</strong> (or press <span class="kbd">Cmd+D</span>). Move the copy to a safe location as your backup.
+    </div>
+
+    <h3>Step 2 — Change the App Icon</h3>
+    <div class="step">
+        <span class="step-number">1</span> Prepare a replacement icon image (PNG or ICNS).
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Select <strong>CrackingInterview.app</strong> in Finder and press <span class="kbd">Cmd+I</span> to open the <strong>Get Info</strong> panel.
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Drag and drop your new image onto the small icon in the <strong>top-left corner</strong> of the Get Info window. You may be prompted for your administrator password.
+    </div>
+
+    <div class="tip">
+        <strong>Tip:</strong> To revert to the original icon, open Get Info, click the icon in the top-left corner, and press <span class="kbd">Delete</span>.
+    </div>
+
+    <h3>Step 3 — Change the Process Name in Activity Monitor</h3>
+    <p>To change the name that appears in <strong>Activity Monitor</strong> and the <strong>menu bar</strong>, you need to edit the app's internal configuration:</p>
+    <div class="step">
+        <span class="step-number">1</span> Right-click the app in Finder and select <strong>Show Package Contents</strong>.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Navigate to <strong>Contents</strong> folder.
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Open <strong>Info.plist</strong> with a text editor (e.g., TextEdit or VS Code).
+    </div>
+    <div class="step">
+        <span class="step-number">4</span> Find the key <code>&lt;key&gt;CFBundleName&lt;/key&gt;</code> and change the <code>&lt;string&gt;</code> value below it to your preferred name.
+    </div>
+    <div class="step">
+        <span class="step-number">5</span> Also update <code>CFBundleDisplayName</code> if present, to the same name.
+    </div>
+    <div class="step">
+        <span class="step-number">6</span> Save the file and close the editor.
+    </div>
+
+    <h3>Step 4 — Rename the Internal Binary (Optional)</h3>
+    <p>Some versions of Activity Monitor display the binary executable name rather than <code>CFBundleName</code>. To cover this case:</p>
+    <div class="step">
+        <span class="step-number">1</span> Inside the app package, navigate to <strong>Contents → MacOS</strong>.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Rename the executable file (e.g., from <code>cracking-interview</code> to your preferred name).
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Go back to <strong>Contents → Info.plist</strong> and update the <code>CFBundleExecutable</code> key to match the new binary name.
+    </div>
+    <div class="step">
+        <span class="step-number">4</span> Save and close.
+    </div>
+
+    <h3>Step 5 — Rename the App in Finder (Optional)</h3>
+    <p>This only changes how the app appears in Finder — it does <strong>not</strong> affect the name shown in Activity Monitor. Useful if you also want the app icon in your Applications folder to blend in.</p>
+    <div class="step">
+        <span class="step-number">1</span> Select <strong>CrackingInterview.app</strong> in Finder.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Press <span class="kbd">Return</span> to highlight the name.
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Type your preferred name (e.g., "Utilities Helper") and press <span class="kbd">Return</span> to save.
+    </div>
+
+    <div class="warning">
+        <strong>Note:</strong> After these changes, you may need to re-grant <strong>Accessibility</strong> and <strong>Screen &amp; System Audio Recording</strong> permissions in System Settings → Privacy &amp; Security, since macOS identifies apps by their bundle information.
+    </div>
+
+    <!-- 16 -->
+    <h2 id="g16">16. Hide CrackingInterview in Task Manager (Windows)</h2>
+    <p>On Windows, you can change how CrackingInterview appears in Task Manager by modifying the executable's metadata and icon using <strong>Resource Hacker</strong>, a free utility for editing Windows executables.</p>
+
+    <div class="warning">
+        <strong>Important:</strong> Always create a backup of the original executable before making changes. If CrackingInterview is updated, you will need to repeat this process on the new version.
+    </div>
+
+    <h3>What You'll Need</h3>
+    <ul>
+        <li><strong>Resource Hacker</strong> — Free download from <a href="https://www.angusj.com/resourcehacker/" target="_blank" rel="noopener">angusj.com/resourcehacker</a></li>
+        <li>A <strong>128×128 .ico icon file</strong> (optional — use any online PNG-to-ICO converter to create one)</li>
+        <li><strong>Administrator privileges</strong> on your Windows system</li>
+    </ul>
+
+    <h3>Step 1 — Backup the Original Executable</h3>
+    <div class="step">
+        <span class="step-number">1</span> Navigate to the CrackingInterview installation directory (e.g., <code>C:\Program Files\CrackingInterview</code>).
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Copy the <strong>CrackingInterview.exe</strong> file and paste it in a safe location as a backup.
+    </div>
+
+    <h3>Step 2 — Open the Executable in Resource Hacker</h3>
+    <div class="step">
+        <span class="step-number">1</span> Launch <strong>Resource Hacker</strong>.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Click <strong>File → Open</strong> and select the <strong>CrackingInterview.exe</strong> file.
+    </div>
+    <p>You'll see the app's internal resources organized into folders on the left panel (Icon, Icon Group, Version Info, etc.).</p>
+
+    <h3>Step 3 — Change the Process Name &amp; Description</h3>
+    <p>This changes what Task Manager displays in the <strong>Name</strong> and <strong>Description</strong> columns:</p>
+    <div class="step">
+        <span class="step-number">1</span> In the left panel, expand the <strong>Version Info</strong> folder and click the first item.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> In the right panel, locate and modify these fields to a generic name:
+        <ul>
+            <li><code>FileDescription</code> — e.g., "System Service"</li>
+            <li><code>ProductName</code> — e.g., "Windows Runtime"</li>
+            <li><code>InternalName</code> — e.g., "svchost"</li>
+            <li><code>OriginalFilename</code> — e.g., "runtime.exe"</li>
+        </ul>
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Click <strong>Compile Script</strong> at the top of the editor to apply the changes.
+    </div>
+
+    <h3>Step 4 — Replace the Icon (Optional)</h3>
+    <div class="step">
+        <span class="step-number">1</span> Expand both the <strong>Icon</strong> and <strong>Icon Group</strong> folders in the left panel.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Right-click each icon entry and choose <strong>Replace Resource</strong>.
+    </div>
+    <div class="step">
+        <span class="step-number">3</span> Click <strong>"Open file with new icon…"</strong> and select your custom <code>.ico</code> file.
+    </div>
+    <div class="step">
+        <span class="step-number">4</span> Click <strong>Replace</strong>. Repeat for all icon entries to ensure consistency.
+    </div>
+
+    <h3>Step 5 — Save the Modified Executable</h3>
+    <div class="step">
+        <span class="step-number">1</span> Click <strong>File → Save As</strong> and save with a new name (e.g., <code>CrackingInterview_masked.exe</code>).
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Replace the original executable in the installation directory with the modified version.
+    </div>
+
+    <h3>Step 6 — Clear the Windows Icon Cache</h3>
+    <p>Windows caches icons, so the old icon may persist. To force a refresh, open <strong>Command Prompt as Administrator</strong> and run:</p>
+    <pre><code>ie4uinit.exe -show
+taskkill /IM explorer.exe /F
+DEL /A /F /Q "%localappdata%\IconCache.db"
+DEL /A /F /Q "%localappdata%\Microsoft\Windows\Explorer\iconcache*"
+start explorer.exe</code></pre>
+    <p>Alternatively, navigate to <code>C:\Users\&lt;YourUserName&gt;\AppData\Local\Microsoft\Windows\Explorer</code>, delete all files starting with <code>iconcache_</code>, and restart your PC.</p>
+
+    <h3>Step 7 — Verify</h3>
+    <div class="step">
+        <span class="step-number">1</span> Launch the modified executable.
+    </div>
+    <div class="step">
+        <span class="step-number">2</span> Open <strong>Task Manager</strong> (<span class="kbd">Ctrl+Shift+Esc</span>) and check that the Name, Description, and Icon columns display your custom values.
+    </div>
+
+    <div class="tip">
+        <strong>Tip:</strong> Use names that look natural among system processes. Avoid names that could trigger antivirus software. Do not alter digital signature fields, as this may prevent the app from launching.
+    </div>
 
     <hr>
 
