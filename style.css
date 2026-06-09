@@ -420,7 +420,7 @@ section { padding: 100px 24px; position: relative; }
 }
 .interview-types-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 28px;
     align-items: stretch;
 }
@@ -474,6 +474,7 @@ section { padding: 100px 24px; position: relative; }
 .type-tag.algo { background: rgba(52,211,153,0.12); color: #34d399; }
 .type-tag.design { background: rgba(139,92,246,0.12); color: #a78bfa; }
 .type-tag.audio { background: rgba(251,191,36,0.12); color: #fbbf24; }
+.type-tag.exam { background: rgba(59,130,246,0.12); color: #60a5fa; }
 .type-card-body h3 { font-size: 1.15em; color: #fff; margin-bottom: 8px; }
 .type-card-body p { font-size: 0.92em; color: #9ca3af; line-height: 1.55; }
 
@@ -1451,6 +1452,7 @@ code {
     .screenshot-triple { grid-template-columns: 1fr; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
+    .interview-types-grid { grid-template-columns: repeat(2, 1fr); }
     .highlights-grid { grid-template-columns: repeat(2, 1fr); }
     .bento-grid { grid-template-columns: repeat(2, 1fr); }
     .bento-large { grid-column: span 2; }
